@@ -20,7 +20,11 @@
 
 <script>
 var phone = "2347010725505";
-var message = "Hi LACHASH AUTOS I just scanned your card. Save my contact as:";
+
+// ✅ EXACT MESSAGE FORMAT (DO NOT CHANGE STRUCTURE)
+var message = "Hi LACHASH AUTOS\n<smartcard scan>\nSave as:\n……………..";
+
+// Encode message properly
 var encodedMsg = encodeURIComponent(message);
 
 // Links
@@ -32,23 +36,23 @@ var ua = navigator.userAgent.toLowerCase();
 var isAndroid = ua.indexOf("android") > -1;
 var isIOS = /iphone|ipad|ipod/.test(ua);
 
-// Tracking (simple counter)
+// Tracking (counts scans)
 var img = new Image();
 img.src = "https://api.countapi.xyz/hit/lachashautos/whatsapp";
 
-// FUNCTION: show fallback button
+// Show fallback button if needed
 function showButton() {
   var btn = document.getElementById("fallbackBtn");
   btn.href = webLink;
   btn.style.display = "inline-block";
 }
 
-// --- MAIN LOGIC ---
+// --- REDIRECT LOGIC ---
 
-// Try app first
+// Try opening WhatsApp app first
 window.location = appLink;
 
-// Android → fallback quickly
+// Android → faster fallback
 if (isAndroid) {
   setTimeout(function() {
     window.location = webLink;
@@ -56,7 +60,7 @@ if (isAndroid) {
   }, 1200);
 }
 
-// iPhone → delay longer (iOS blocks faster)
+// iPhone → slightly delayed fallback
 else if (isIOS) {
   setTimeout(function() {
     window.location = webLink;
