@@ -1,11 +1,37 @@
-<script>
-window.onload = function() {
-  // Try opening app
-  window.location.href = "whatsapp://send?phone=2347010725505&text=Hi%20LACHASH%20AUTOS%0AI%20just%20scanned%20your%20card.%0ASave%20my%20contact%20as:%0A..................";
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Connecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
 
-  // Fallback to web after 1.5s
-  setTimeout(function() {
-    window.location.href = "https://wa.me/2347010725505?text=Hi%20LACHASH%20AUTOS%0AI%20just%20scanned%20your%20card.%0ASave%20my%20contact%20as:%0A..................";
-  }, 1500);
-};
+<body style="margin:0; font-family:sans-serif; text-align:center;">
+
+<p style="margin-top:40vh;">Connecting to WhatsApp...</p>
+
+<script>
+var phone = "2347010725505";
+var message = "Hi LACHASH AUTOS I just scanned your card. Save my contact as:";
+
+// Encode message
+var encodedMsg = encodeURIComponent(message);
+
+// Links
+var appLink = "whatsapp://send?phone=" + phone + "&text=" + encodedMsg;
+var webLink = "https://wa.me/" + phone + "?text=" + encodedMsg;
+
+// --- TRACKING (simple counter using Google endpoint style ping) ---
+var img = new Image();
+img.src = "https://api.countapi.xyz/hit/lachashautos/whatsapp-click";
+
+// --- TRY OPEN APP FIRST ---
+window.location = appLink;
+
+// --- FALLBACK ---
+setTimeout(function() {
+  window.location = webLink;
+}, 1500);
 </script>
+
+</body>
+</html>
