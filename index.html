@@ -7,30 +7,70 @@
 
 <body style="margin:0; font-family:sans-serif; text-align:center;">
 
-<p style="margin-top:40vh;">Connecting to WhatsApp...</p>
+<div style="margin-top:35vh;">
+  <h2>Lachash Autos</h2>
+  <p>Connecting to WhatsApp...</p>
+
+  <!-- Fallback button -->
+  <a id="fallbackBtn" href="#" 
+     style="display:none; padding:14px 24px; background:#25D366; color:#fff; border-radius:8px; text-decoration:none;">
+     Open WhatsApp
+  </a>
+</div>
 
 <script>
 var phone = "2347010725505";
 var message = "Hi LACHASH AUTOS I just scanned your card. Save my contact as:";
-
-// Encode message
 var encodedMsg = encodeURIComponent(message);
 
 // Links
 var appLink = "whatsapp://send?phone=" + phone + "&text=" + encodedMsg;
 var webLink = "https://wa.me/" + phone + "?text=" + encodedMsg;
 
-// --- TRACKING (simple counter using Google endpoint style ping) ---
-var img = new Image();
-img.src = "https://api.countapi.xyz/hit/lachashautos/whatsapp-click";
+// Device detection
+var ua = navigator.userAgent.toLowerCase();
+var isAndroid = ua.indexOf("android") > -1;
+var isIOS = /iphone|ipad|ipod/.test(ua);
 
-// --- TRY OPEN APP FIRST ---
+// Tracking (simple counter)
+var img = new Image();
+img.src = "https://api.countapi.xyz/hit/lachashautos/whatsapp";
+
+// FUNCTION: show fallback button
+function showButton() {
+  var btn = document.getElementById("fallbackBtn");
+  btn.href = webLink;
+  btn.style.display = "inline-block";
+}
+
+// --- MAIN LOGIC ---
+
+// Try app first
 window.location = appLink;
 
-// --- FALLBACK ---
-setTimeout(function() {
-  window.location = webLink;
-}, 1500);
+// Android → fallback quickly
+if (isAndroid) {
+  setTimeout(function() {
+    window.location = webLink;
+    showButton();
+  }, 1200);
+}
+
+// iPhone → delay longer (iOS blocks faster)
+else if (isIOS) {
+  setTimeout(function() {
+    window.location = webLink;
+    showButton();
+  }, 1800);
+}
+
+// Other devices
+else {
+  setTimeout(function() {
+    window.location = webLink;
+    showButton();
+  }, 1500);
+}
 </script>
 
 </body>
