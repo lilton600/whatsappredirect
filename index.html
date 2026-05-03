@@ -1,20 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Redirecting...</title>
-</head>
-<body>
-
-<p style="text-align:center; margin-top:40vh; font-family:sans-serif;">
-Connecting to WhatsApp...
-</p>
-
 <script>
 window.onload = function() {
-  window.location.href =
-  "https://wa.me/2347010725505?text=Hi%20LACHASH%20AUTOS%0AI%20just%20scanned%20your%20card.%0ASave%20my%20contact%20as:%0A..................";
+  // Try opening app
+  window.location.href = "whatsapp://send?phone=2347010725505&text=Hi%20LACHASH%20AUTOS%0AI%20just%20scanned%20your%20card.%0ASave%20my%20contact%20as:%0A..................";
+
+  // Fallback to web after 1.5s
+  setTimeout(function() {
+    window.location.href = "https://wa.me/2347010725505?text=Hi%20LACHASH%20AUTOS%0AI%20just%20scanned%20your%20card.%0ASave%20my%20contact%20as:%0A..................";
+  }, 1500);
 };
 </script>
-
-</body>
-</html>
